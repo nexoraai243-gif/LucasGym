@@ -1,0 +1,6 @@
+{
+  "name": "LUCAS GYM — Luanda, Angola",
+  "description": "Sem Limites. Só Resultados. Ginásio na Via Expresso, Luanda, Angola. Aeróbica, Bicicleta, Treino Personalizado e Aulas Privadas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
