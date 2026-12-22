@@ -1,6 +1,6 @@
 {
-  "name": "LUCAS GYM — Luanda, Angola",
-  "description": "Sem Limites. Só Resultados. Ginásio na Via Expresso, Luanda, Angola. Aeróbica, Bicicleta, Treino Personalizado e Aulas Privadas.",
+  "name": "Ginásio VIP — Viana, Luanda",
+  "description": "Ginásio VIP em Viana (Luanda-Sul / Engil 2), logo após o Shoprite e próximo/atrás do Colégio Luisão do Saber. Aeróbica, Zumba, Fitkuduro e Jogos Recreativos.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

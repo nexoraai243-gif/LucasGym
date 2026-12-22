@@ -51,8 +51,9 @@ export function Gallery() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#A1A1A1] sm:text-base">
-              Um olhar sobre as nossas zonas de força, cardio e acompanhamento individual na Via
-              Expresso, Luanda. Seleciona qualquer fotografia para ampliar.
+              Um olhar sobre o ambiente descontraído, as aulas de grupo animadas e o espaço de
+              treino do Ginásio VIP em Viana (Luanda-Sul / Engil 2). Seleciona qualquer fotografia
+              para ampliar.
             </p>
           </div>
         </RevealOnScroll>

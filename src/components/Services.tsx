@@ -21,18 +21,18 @@ export function Services() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold tracking-[0.24em] text-[#D4AF37]">
-                MODALIDADES &amp; SERVIÇOS
+                AULAS &amp; ATIVIDADES
               </p>
               <h2
                 className="mt-3 font-display text-4xl font-bold uppercase leading-none tracking-tight text-white sm:text-5xl lg:text-6xl"
                 style={{ textWrap: 'balance' }}
               >
-                TREINA COM <span className="text-gold-gradient">PROPÓSITO.</span>
+                TREINA COM <span className="text-gold-gradient">ENERGIA.</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#A1A1A1] sm:text-base">
-              Quatro frentes de treino estruturadas para evoluíres a tua força, resistência e
-              condicionamento físico com acompanhamento dedicado.
+              No Ginásio VIP já promovemos sessões com aeróbica, zumba, fitkuduro e jogos
+              recreativos, num ambiente descontraído e com acompanhamento próximo.
             </p>
           </div>
         </RevealOnScroll>

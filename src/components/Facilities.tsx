@@ -23,7 +23,7 @@ export function Facilities() {
               className="mt-3 font-display text-4xl font-bold uppercase leading-none tracking-tight text-white sm:text-5xl lg:text-6xl"
               style={{ textWrap: 'balance' }}
             >
-              PORQUÊ ESCOLHER O <span className="text-gold-gradient">LUCAS GYM.</span>
+              PORQUÊ ESCOLHER O <span className="text-gold-gradient">GINÁSIO VIP.</span>
             </h2>
           </div>
         </RevealOnScroll>

@@ -47,7 +47,7 @@ export function Navbar() {
           onClick={() => setMobileOpen(false)}
           className="font-display whitespace-nowrap shrink-0 text-2xl font-bold tracking-[0.14em] text-white transition-colors hover:text-[#F2D58A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
         >
-          LUCAS <span className="text-[#D4AF37]">GYM</span>
+          GINÁSIO <span className="text-[#D4AF37]">VIP</span>
         </a>
 
         {/* Zone 2: Clean single-line navigation links */}

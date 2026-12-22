@@ -8,7 +8,7 @@ export function Footer() {
 
   const handleSocialPlaceholder = (network: string) => {
     setSocialNotice(
-      `Perfil oficial de ${network} em atualização. Contacta-nos pelo WhatsApp ${GYM_INFO.phoneDisplay}.`,
+      `Perfil oficial de ${network} em atualização. Contacta-nos pelo número ${GYM_INFO.phoneDisplay}.`,
     );
   };
 
@@ -22,13 +22,14 @@ export function Footer() {
               href="#inicio"
               className="font-display inline-block text-3xl font-bold tracking-[0.16em] text-white"
             >
-              LUCAS <span className="text-[#D4AF37]">GYM</span>
+              GINÁSIO <span className="text-[#D4AF37]">VIP</span>
             </a>
             <p className="mt-3 text-xs font-semibold tracking-[0.22em] text-[#D4AF37]">
               {GYM_INFO.tagline}
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A1A1A1]">
-              Espaço dedicado à força, resistência e transformação física na Via Expresso, Luanda.
+              Espaço de treino e bem-estar em Viana (Luanda-Sul / Engil 2), conhecido pelo ambiente
+              descontraído, aulas de grupo animadas e acompanhamento próximo.
             </p>
           </div>
 
@@ -62,7 +63,8 @@ export function Footer() {
                   {GYM_INFO.phoneDisplay}
                 </a>
               </p>
-              <p className="tabular-nums">Segunda a Sábado: 05:00–21:00</p>
+              <p className="tabular-nums">Segunda a Sexta: 06:00–21:00</p>
+              <p className="tabular-nums">Sábado: 07:00–12:00</p>
               <p>Domingo: Encerrado</p>
             </div>
 
@@ -70,7 +72,7 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => handleSocialPlaceholder('Instagram')}
-                aria-label="Instagram do LUCAS GYM"
+                aria-label="Instagram do Ginásio VIP"
                 className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-[#101010] text-[#A1A1A1] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
               >
                 <Instagram className="h-4 w-4" />
@@ -78,7 +80,7 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => handleSocialPlaceholder('Facebook')}
-                aria-label="Facebook do LUCAS GYM"
+                aria-label="Facebook do Ginásio VIP"
                 className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-[#101010] text-[#A1A1A1] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
               >
                 <Facebook className="h-4 w-4" />
@@ -94,7 +96,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs text-[#A1A1A1] sm:flex-row sm:items-center">
-          <p>© {currentYear} LUCAS GYM. Todos os direitos reservados.</p>
+          <p>© {currentYear} Ginásio VIP. Todos os direitos reservados.</p>
           <p>{GYM_INFO.shortLocation}</p>
         </div>
       </div>

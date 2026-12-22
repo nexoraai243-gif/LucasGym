@@ -1,12 +1,18 @@
 import { Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { SCHEDULE } from '../data/gymData';
+import { GYM_INFO, SCHEDULE } from '../data/gymData';
 import { RevealOnScroll } from './RevealOnScroll';
 
 interface LuandaStatus {
   timeString: string;
   dayIndex: number;
   isCurrentlyOpen: boolean;
+}
+
+function isOpenAt(dayIndex: number, hourPart: number): boolean {
+  if (dayIndex === 0) return false; // Domingo encerrado
+  if (dayIndex === 6) return hourPart >= 7 && hourPart < 12; // Sábado 07h–12h
+  return hourPart >= 6 && hourPart < 21; // Segunda a sexta 06h–21h
 }
 
 function getLuandaStatus(): LuandaStatus {
@@ -40,12 +46,11 @@ function getLuandaStatus(): LuandaStatus {
       Sat: 6,
     };
     const dayIndex = dayMap[wd] ?? now.getDay();
-    const isCurrentlyOpen = dayIndex !== 0 && hourPart >= 5 && hourPart < 21;
 
     return {
       timeString: formatter.format(now),
       dayIndex,
-      isCurrentlyOpen,
+      isCurrentlyOpen: isOpenAt(dayIndex, hourPart),
     };
   } catch {
     const now = new Date();
@@ -54,7 +59,7 @@ function getLuandaStatus(): LuandaStatus {
     return {
       timeString: `${String(hour).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
       dayIndex,
-      isCurrentlyOpen: dayIndex !== 0 && hour >= 5 && hour < 21,
+      isCurrentlyOpen: isOpenAt(dayIndex, hour),
     };
   }
 }
@@ -73,11 +78,12 @@ export function Schedule() {
   const selectedDay =
     SCHEDULE.find((item) => item.dayIndex === selectedDayIndex) ?? SCHEDULE[0];
 
-  // Clock dial geometry: 24h cycle represented cleanly, 05:00 to 21:00 = 16 hours (240deg arc)
+  // Dynamic orbital clock arc: 24h cycle mapped around the dial (00:00 at -90deg top)
   const radius = 104;
   const circumference = 2 * Math.PI * radius;
-  const openArcFraction = 16 / 24;
-  const openArcLength = circumference * openArcFraction;
+  const openHours = selectedDay.isOpen ? selectedDay.endHour - selectedDay.startHour : 0;
+  const openArcLength = (openHours / 24) * circumference;
+  const startRotation = selectedDay.startHour * 15 - 90;
 
   return (
     <section className="relative border-t border-white/8 bg-[#101010] py-24 sm:py-32">
@@ -98,7 +104,11 @@ export function Schedule() {
                     viewBox="0 0 240 240"
                     className="h-full w-full"
                     role="img"
-                    aria-label="Relógio de funcionamento das 05:00 às 21:00"
+                    aria-label={
+                      selectedDay.isOpen
+                        ? `Relógio de funcionamento para ${selectedDay.day}: ${selectedDay.hours}`
+                        : `${selectedDay.day}: encerrado`
+                    }
                   >
                     <defs>
                       <linearGradient id="goldArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -112,6 +122,10 @@ export function Schedule() {
                       const angle = (i * 15 - 90) * (Math.PI / 180);
                       const innerR = i % 6 === 0 ? 112 : 115;
                       const outerR = 119;
+                      const isTickActive =
+                        selectedDay.isOpen &&
+                        i >= selectedDay.startHour &&
+                        i <= selectedDay.endHour;
                       return (
                         <line
                           key={i}
@@ -119,7 +133,7 @@ export function Schedule() {
                           y1={120 + innerR * Math.sin(angle)}
                           x2={120 + outerR * Math.cos(angle)}
                           y2={120 + outerR * Math.sin(angle)}
-                          stroke={i >= 5 && i <= 21 ? '#D4AF37' : '#333333'}
+                          stroke={isTickActive ? '#D4AF37' : '#333333'}
                           strokeWidth={i % 6 === 0 ? 1.75 : 1}
                         />
                       );
@@ -135,7 +149,7 @@ export function Schedule() {
                       strokeWidth="6"
                     />
 
-                    {/* Active 05:00 - 21:00 arc when selected day is open */}
+                    {/* Active dynamic arc when selected day is open */}
                     {selectedDay.isOpen && (
                       <circle
                         cx="120"
@@ -146,7 +160,7 @@ export function Schedule() {
                         strokeWidth="6"
                         strokeLinecap="butt"
                         strokeDasharray={`${openArcLength} ${circumference}`}
-                        transform="rotate(-15 120 120)"
+                        transform={`rotate(${startRotation} 120 120)`}
                       />
                     )}
 
@@ -174,7 +188,7 @@ export function Schedule() {
                       {selectedDay.hours}
                     </span>
                     <span className="mt-2 text-[11px] tracking-[0.14em] text-[#A1A1A1]">
-                      {selectedDay.isOpen ? '16 HORAS CONTÍNUAS' : 'DESCANSO SEMANAL'}
+                      {selectedDay.durationLabel}
                     </span>
                   </div>
                 </div>
@@ -183,7 +197,7 @@ export function Schedule() {
                 <div className="flex w-full items-center justify-between border-t border-white/10 pt-5 text-xs">
                   <div className="flex items-center gap-2 text-[#A1A1A1]">
                     <Clock className="h-4 w-4 text-[#D4AF37]" />
-                    <span>Estado atual em Luanda</span>
+                    <span>Estado habitual agora</span>
                   </div>
                   <span
                     className={`font-semibold tracking-[0.14em] ${
@@ -199,7 +213,7 @@ export function Schedule() {
             {/* Right: Editorial Weekly Schedule List */}
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold tracking-[0.24em] text-[#D4AF37]">
-                HORÁRIO DE FUNCIONAMENTO
+                HORÁRIO HABITUAL
               </p>
               <h2
                 className="mt-3 font-display text-4xl font-bold uppercase leading-none tracking-tight text-white sm:text-5xl"
@@ -208,11 +222,13 @@ export function Schedule() {
                 DISCIPLINA TODOS OS <span className="text-gold-gradient">DIAS.</span>
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#A1A1A1] sm:text-base">
-                Portas abertas desde as 05:00 da manhã até às 21:00, de segunda a sábado, para
-                treinares antes do trabalho ou ao final do dia.
+                Segunda a sexta das 06h às 21h, sábado das 07h às 12h e domingo encerrado.
+              </p>
+              <p className="mt-2 max-w-xl text-xs font-medium tracking-[0.06em] text-[#F2D58A]">
+                {GYM_INFO.festiveNote}
               </p>
 
-              <div className="mt-9 divide-y divide-white/10 border-y border-white/10">
+              <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
                 {SCHEDULE.map((item) => {
                   const isToday = item.dayIndex === luandaStatus.dayIndex;
                   const isSelected = item.dayIndex === selectedDayIndex;

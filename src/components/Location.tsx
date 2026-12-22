@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, MapPin, MessageCircle, MessageSquare, Phone } from 'lucide-react';
 import { GYM_INFO } from '../data/gymData';
 import { RevealOnScroll } from './RevealOnScroll';
 
@@ -24,9 +24,9 @@ export function Location() {
                   ENCONTRA A <span className="text-gold-gradient">TUA FORÇA.</span>
                 </h2>
                 <p className="mt-5 text-base leading-relaxed text-[#A1A1A1]">
-                  Visita o <strong className="font-semibold text-white">LUCAS GYM</strong> na Via
-                  Expresso ou entra em contacto direto connosco através do WhatsApp ou chamada
-                  telefónica.
+                  Visita o <strong className="font-semibold text-white">Ginásio VIP</strong> em{' '}
+                  {GYM_INFO.shortLocation}, logo após o Shoprite e bem próximo/atrás do Colégio
+                  Luisão do Saber.
                 </p>
 
                 <div className="mt-9 space-y-6 border-y border-white/10 py-7">
@@ -36,7 +36,7 @@ export function Location() {
                     </div>
                     <div>
                       <p className="text-xs font-semibold tracking-[0.16em] text-[#A1A1A1]">
-                        MORADA
+                        MORADA &amp; REFERÊNCIAS
                       </p>
                       <p className="mt-1 text-base font-medium text-white">{GYM_INFO.location}</p>
                     </div>
@@ -73,22 +73,30 @@ export function Location() {
                   <span>CONTACTAR VIA WHATSAPP</span>
                 </a>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <a
                     href={GYM_INFO.phoneHref}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/15 bg-[#101010] px-5 py-3 text-xs font-bold tracking-[0.14em] text-white transition-colors hover:border-[#D4AF37] hover:text-[#F2D58A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/15 bg-[#101010] px-4 py-3 text-xs font-bold tracking-[0.12em] text-white transition-colors hover:border-[#D4AF37] hover:text-[#F2D58A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
                   >
                     <Phone className="h-4 w-4 text-[#D4AF37]" />
-                    <span>LIGAR AGORA</span>
+                    <span>LIGAR</span>
+                  </a>
+
+                  <a
+                    href={GYM_INFO.smsHref}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/15 bg-[#101010] px-4 py-3 text-xs font-bold tracking-[0.12em] text-white transition-colors hover:border-[#D4AF37] hover:text-[#F2D58A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+                  >
+                    <MessageSquare className="h-4 w-4 text-[#D4AF37]" />
+                    <span>MENSAGEM</span>
                   </a>
 
                   <a
                     href={GYM_INFO.mapsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/15 bg-[#101010] px-5 py-3 text-xs font-bold tracking-[0.14em] text-white transition-colors hover:border-[#D4AF37] hover:text-[#F2D58A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/15 bg-[#101010] px-4 py-3 text-xs font-bold tracking-[0.12em] text-white transition-colors hover:border-[#D4AF37] hover:text-[#F2D58A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
                   >
-                    <span>ABRIR NO MAPA</span>
+                    <span>DIREÇÕES</span>
                     <ArrowUpRight className="h-4 w-4 text-[#D4AF37]" />
                   </a>
                 </div>
@@ -99,11 +107,11 @@ export function Location() {
             <div className="lg:col-span-7">
               <div className="relative flex h-full min-h-[380px] flex-col overflow-hidden border border-white/10 bg-[#101010] lg:min-h-[520px]">
                 {/* Top map header bar */}
-                <div className="flex items-center justify-between border-b border-white/10 bg-[#050505] px-5 py-3.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#050505] px-5 py-3.5 text-xs">
                   <div className="flex items-center gap-2.5 text-white">
                     <MapPin className="h-4 w-4 text-[#D4AF37]" />
                     <span className="font-semibold tracking-[0.14em]">
-                      VIA EXPRESSO · LUANDA, ANGOLA
+                      VIANA (LUANDA-SUL / ENGIL 2)
                     </span>
                   </div>
                   <a
@@ -128,14 +136,14 @@ export function Location() {
                       <MapPin className="h-6 w-6" />
                     </div>
                     <p className="mt-4 font-display text-2xl tracking-wider text-white">
-                      LUCAS GYM
+                      GINÁSIO VIP
                     </p>
-                    <p className="mt-1 text-sm text-[#A1A1A1]">{GYM_INFO.location}</p>
+                    <p className="mt-1 max-w-md text-sm text-[#A1A1A1]">{GYM_INFO.location}</p>
                   </div>
 
                   <iframe
-                    title="Mapa de localização do LUCAS GYM na Via Expresso, Luanda"
-                    src="https://maps.google.com/maps?q=Via%20Expresso%2C%20Luanda%2C%20Angola&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    title="Mapa de localização do Ginásio VIP em Viana (Luanda-Sul / Engil 2)"
+                    src="https://maps.google.com/maps?q=Viana%20Luanda%20Sul%20Engil%202%20Shoprite%20Luanda%20Angola&t=&z=14&ie=UTF8&iwloc=&output=embed"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="relative z-10 h-full min-h-[340px] w-full border-0 grayscale invert contrast-[0.92] opacity-85 transition-opacity duration-300 hover:opacity-100"

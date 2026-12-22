@@ -16,7 +16,7 @@ export function Hero() {
         {!imgError ? (
           <img
             src="/src/assets/images/hero_lucas_gym_1797549792471.jpg"
-            alt="Atleta a treinar com determinação no LUCAS GYM em Luanda"
+            alt="Atleta a treinar no Ginásio VIP em Viana, Luanda"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
             className="h-full w-full object-cover object-center opacity-75"
@@ -47,7 +47,7 @@ export function Hero() {
               <Star className="h-3.5 w-3.5 fill-[#D4AF37]" />
             </div>
             <span className="tabular-nums text-xs font-semibold tracking-[0.18em] text-[#F2D58A]">
-              5.0 ★ AVALIAÇÃO NO GOOGLE
+              {GYM_INFO.rating} ★ ({GYM_INFO.reviewCount} AVALIAÇÕES NO GOOGLE)
             </span>
           </div>
 
@@ -68,14 +68,15 @@ export function Hero() {
 
           {/* Subtitle */}
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#E5E5E5] sm:text-lg">
-            O teu próximo nível começa aqui. Treina com propósito. Transforma-te.
+            Espaço de treino e bem-estar em Viana (Luanda-Sul / Engil 2), conhecido pelo ambiente
+            descontraído, aulas de grupo animadas e acompanhamento próximo.
           </p>
 
           {/* Clean unboxed location & schedule line */}
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-[0.14em] text-[#A1A1A1]">
             <span>{GYM_INFO.shortLocation}</span>
             <span aria-hidden="true">·</span>
-            <span className="tabular-nums">Segunda a Sábado, 05:00–21:00</span>
+            <span className="tabular-nums">Seg–Sex 06:00–21:00 · Sáb 07:00–12:00</span>
           </div>
 
           {/* Dual CTA buttons */}

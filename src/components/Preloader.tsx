@@ -32,7 +32,7 @@ export function Preloader() {
     >
       <div className="flex flex-col items-center px-6 text-center">
         <span className="font-display text-4xl font-bold tracking-[0.22em] text-white sm:text-5xl">
-          LUCAS <span className="text-[#D4AF37]">GYM</span>
+          GINÁSIO <span className="text-[#D4AF37]">VIP</span>
         </span>
         <div className="relative mt-5 h-[2px] w-44 overflow-hidden bg-white/10">
           <div className="animate-gold-sweep h-full w-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />

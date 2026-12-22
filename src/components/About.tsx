@@ -27,45 +27,51 @@ export function About() {
 
                 <div className="mt-8 space-y-5 text-base leading-relaxed text-[#A1A1A1]">
                   <p>
-                    O <strong className="font-semibold text-white">LUCAS GYM</strong> é um espaço
-                    dedicado a quem leva a evolução física a sério. Aqui, cada treino é construído
-                    com foco em disciplina, força, consistência e superação real.
+                    O <strong className="font-semibold text-white">Ginásio VIP</strong> é um espaço
+                    de treino e bem-estar em{' '}
+                    <strong className="font-semibold text-white">Viana (Luanda-Sul / Engil 2)</strong>,
+                    conhecido pelo ambiente descontraído, aulas de grupo animadas e acompanhamento
+                    próximo.
                   </p>
                   <p>
-                    Situado na <strong className="font-semibold text-white">Via Expresso, Luanda</strong>,
-                    reunimos equipamentos de qualidade, acompanhamento próximo e um ambiente focado
-                    para que cada sessão aproxime os teus objetivos dos teus resultados.
+                    Localizado logo após o{' '}
+                    <strong className="font-semibold text-white">Shoprite</strong> e bem
+                    próximo/atrás do{' '}
+                    <strong className="font-semibold text-white">Colégio Luisão do Saber</strong>, já
+                    promovemos sessões com aeróbica, zumba, fitkuduro e jogos recreativos.
                   </p>
                 </div>
 
                 {/* Location strip */}
-                <div className="mt-8 flex items-center gap-3 border-t border-white/10 pt-6 text-sm text-white">
-                  <MapPin className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+                <div className="mt-8 flex items-start gap-3 border-t border-white/10 pt-6 text-sm text-white">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
                   <span>{GYM_INFO.location}</span>
                 </div>
               </div>
             </RevealOnScroll>
 
-            {/* Real verified gym facts (strictly truthful, tabular-nums, zero invented statistics) */}
+            {/* Real verified gym facts */}
             <RevealOnScroll delayMs={120}>
               <div className="mt-12 grid grid-cols-3 border-t border-white/10 pt-8">
                 <div className="pr-4">
                   <p className="font-display tabular-nums text-2xl font-bold text-[#D4AF37] sm:text-3xl">
-                    05:00–21:00
+                    06h–21h
                   </p>
-                  <p className="mt-1 text-xs tracking-[0.08em] text-[#A1A1A1]">Segunda a Sábado</p>
+                  <p className="mt-1 text-xs tracking-[0.08em] text-[#A1A1A1]">Segunda a Sexta</p>
                 </div>
                 <div className="border-l border-white/10 px-4">
                   <p className="font-display tabular-nums text-2xl font-bold text-white sm:text-3xl">
-                    4
+                    07h–12h
                   </p>
-                  <p className="mt-1 text-xs tracking-[0.08em] text-[#A1A1A1]">Modalidades</p>
+                  <p className="mt-1 text-xs tracking-[0.08em] text-[#A1A1A1]">Sábado</p>
                 </div>
                 <div className="border-l border-white/10 pl-4">
                   <p className="font-display tabular-nums text-2xl font-bold text-[#D4AF37] sm:text-3xl">
-                    5.0 / 5
+                    {GYM_INFO.rating} / 5
                   </p>
-                  <p className="mt-1 text-xs tracking-[0.08em] text-[#A1A1A1]">Classificação Google</p>
+                  <p className="mt-1 text-xs tracking-[0.08em] text-[#A1A1A1]">
+                    {GYM_INFO.reviewCount} avaliações Google
+                  </p>
                 </div>
               </div>
             </RevealOnScroll>
@@ -78,7 +84,7 @@ export function About() {
                 {!imgError ? (
                   <img
                     src="/src/assets/images/about_studio_lucas_1797549792892.jpg"
-                    alt="Interior moderno do LUCAS GYM com equipamentos de musculação e iluminação dourada"
+                    alt="Interior moderno do Ginásio VIP em Viana com equipamentos e iluminação dourada"
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
                     className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -86,8 +92,10 @@ export function About() {
                 ) : (
                   <div className="flex h-full min-h-[360px] flex-col items-center justify-center bg-[#101010] p-8 text-center">
                     <Dumbbell className="h-10 w-10 text-[#D4AF37]" />
-                    <p className="mt-4 font-display text-2xl tracking-wider text-white">LUCAS GYM</p>
-                    <p className="mt-1 text-sm text-[#A1A1A1]">{GYM_INFO.location}</p>
+                    <p className="mt-4 font-display text-2xl tracking-wider text-white">
+                      GINÁSIO VIP
+                    </p>
+                    <p className="mt-1 text-sm text-[#A1A1A1]">{GYM_INFO.shortLocation}</p>
                   </div>
                 )}
 
